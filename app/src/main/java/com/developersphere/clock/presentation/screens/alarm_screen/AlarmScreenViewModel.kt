@@ -43,6 +43,23 @@ class AlarmScreenViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(AlarmScreenUiState())
     var uiState: StateFlow<AlarmScreenUiState> = _uiState
 
+    private val currentAlarmId = MutableStateFlow<Int?>(null)
+
+    private val _selectedHour = MutableStateFlow(6)
+
+    val selectedHour = _selectedHour.value
+
+    private val _selectedMinute = MutableStateFlow(0)
+
+    val selectedMinute = _selectedMinute.value
+
+    private val _selectedPeriod = MutableStateFlow(Period.AM.period)
+
+    val selectedPeriod = _selectedPeriod.value
+
+    private val _alarms = MutableStateFlow<List<AlarmData>>(DummyData.alarmScreenData)
+    val alarms: StateFlow<List<AlarmData>> = _alarms
+
     init {
         viewModelScope.launch {
             launch {
@@ -104,6 +121,10 @@ class AlarmScreenViewModel @Inject constructor(
                 selectedPeriod = selectedPeriod
             )
         }
+    }
+
+    fun getAlarmById(alarmId: Int?): AlarmData? {
+        return _alarms.value.firstOrNull { it.alarmId == alarmId }
     }
 
     fun scheduleAlarm() {

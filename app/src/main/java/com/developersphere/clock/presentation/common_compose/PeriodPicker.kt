@@ -29,7 +29,7 @@ fun PeriodPicker(
     selectedPeriod: Period,
     onPeriodSelected: (Period) -> Unit,
 ) {
-    val periods = listOf("", Period.AM.period, Period.PM.period, "")
+    val periods = listOf("", Period.AM.period, Period.PM.period,"")
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = periods.indexOf(selectedPeriod.period).coerceAtLeast(0)
     )
