@@ -42,8 +42,6 @@ fun AlarmScreen(
 
     val currentUIState = alarmScreenViewModel.uiState.collectAsState()
 
-    val alarms = alarmScreenViewModel.alarms.collectAsState()
-
     LazyColumn(
         Modifier
             .background(color = BackGroundColor)
