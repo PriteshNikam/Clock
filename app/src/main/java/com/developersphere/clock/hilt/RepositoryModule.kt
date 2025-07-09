@@ -9,11 +9,11 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent::class) // Or ViewModelComponent::class, etc.
+@InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
 
     @Binds
-    @Singleton // Optional: if you want a single instance throughout the app
+    @Singleton
     abstract fun bindAlarmRepository(
         alarmRepositoryImpl: AlarmRepositoryImp
     ): AlarmRepository

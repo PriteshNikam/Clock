@@ -1,6 +1,5 @@
 package com.developersphere.clock.domain
 
-import android.util.Log
 import com.developersphere.clock.domain.model.AlarmDataEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
