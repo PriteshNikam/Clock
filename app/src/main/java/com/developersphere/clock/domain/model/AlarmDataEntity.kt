@@ -1,3 +1,4 @@
+<<<<<<<< HEAD:app/src/main/java/com/developersphere/clock/domain/model/AlarmDataEntity.kt
 package com.developersphere.clock.domain.model
 
 import com.developersphere.clock.domain.enum.Day
@@ -10,3 +11,5 @@ data class AlarmDataEntity(
     var onDay: Map<Day, Boolean>? = null,
     var isActive: Boolean? = null,
 )
+========
+>>>>>>>> origin/feature/integrate_local_db:app/src/main/java/com/developersphere/clock/domain/model/AlarmDataModel.kt
