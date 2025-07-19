@@ -1,16 +1,20 @@
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.compose.compiler)
+    id("com.google.devtools.ksp") // Use KSP instead of kapt
+    id("dagger.hilt.android.plugin") // Apply Hilt plugin
 }
 
 android {
     namespace = "com.developersphere.clock"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.developersphere.clock"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -66,4 +70,18 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    //navigation dependency
+    implementation(libs.navigation.compose)
+
+    // serialization
+    implementation(libs.kotlin.serialization)
+
+    //
+    implementation(libs.compose.lifecycle)
+
+    // hilt using ksp
+    implementation(libs.dagger.hilt)
+    implementation(libs.hilt.navigation)
+    ksp(libs.dagger.hilt.compilier)
 }
