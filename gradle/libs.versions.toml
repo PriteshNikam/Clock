@@ -12,10 +12,10 @@ composeLifeCycle = "2.8.7"
 
 composeNavigation = "2.9.2"
 kotlinSerialization = "1.7.3"
-daggerHiltVersion = "2.56.2"
+daggerHiltVersion = "2.48"
 kotlinKsp = "2.0.21-1.0.27"
 hiltNavigation = "1.2.0"
-pluginHilt = "2.56.2"
+pluginHilt = "2.48"
 roomRuntime = "2.7.2"
 
 [libraries]
