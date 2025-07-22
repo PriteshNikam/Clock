@@ -68,12 +68,10 @@ class AlarmScreenViewModel @Inject constructor(private val alarmScheduler: Alarm
     }
 
     fun updateSelectedHour(hour: Int) {
-        Log.d("Clock", "Ra1 Hour : $hour")
         _selectedHour.value = hour
     }
 
     fun updateSelectedMinute(minute: Int) {
-        Log.d("Clock", "Ra1 Minute : $minute")
         _selectedMinute.value = minute
     }
 
