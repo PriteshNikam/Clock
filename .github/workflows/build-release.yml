@@ -1,0 +1,44 @@
+name: Build Release AAB
+
+on:
+push:
+branches:
+  - main
+  - feature/cicd
+
+jobs:
+build:
+runs-on: ubuntu-latest
+
+
+env:
+  KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+  KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+  KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+steps:
+  - name: Checkout Code
+    uses: actions/checkout@v4
+
+  - name: Setup JDK
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: 17
+
+  - name: Restore Keystore
+    run: |
+      echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > clock_keystore
+
+  - name: Grant Execute Permission
+    run: chmod +x gradlew
+
+  - name: Build Release Bundle
+    run: ./gradlew bundleRelease
+
+  - name: Upload AAB Artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: release-aab
+      path: app/build/outputs/bundle/release/*.aab
+
