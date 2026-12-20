@@ -11,7 +11,7 @@ pipeline {
     parameters {
         choice(name: 'BUILD_TYPE', choices: ['debug', 'release'], description: 'Build variant (manual builds only)')
         booleanParam(name: 'DISTRIBUTE', defaultValue: true, description: 'Upload APK to Firebase App Distribution (manual builds only)')
-        string(name: 'TESTER_GROUPS', defaultValue: 'qa', description: 'Firebase tester group aliases, comma separated')
+        string(name: 'TESTER_GROUPS', defaultValue: 'tester', description: 'Firebase tester group aliases, comma separated')
     }
 
     triggers {
@@ -33,7 +33,7 @@ pipeline {
                     // Push builds: main -> release + Firebase, other branches -> debug only
                     env.APP_BUILD_TYPE = manual ? (params.BUILD_TYPE ?: 'debug') : (isMain ? 'release' : 'debug')
                     env.DISTRIBUTE = (manual ? params.DISTRIBUTE : isMain).toString()
-                    env.FIREBASE_GROUPS = params.TESTER_GROUPS ?: 'qa'
+                    env.FIREBASE_GROUPS = params.TESTER_GROUPS ?: 'tester'
                     env.GRADLE_VARIANT = env.APP_BUILD_TYPE == 'release' ? 'Release' : 'Debug'
 
                     currentBuild.description = env.APP_BUILD_TYPE + (env.DISTRIBUTE == 'true' ? ' -> Firebase' : '')
