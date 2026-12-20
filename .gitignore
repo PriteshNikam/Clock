@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Signing keys and service account credentials
+clock_keystore
+*.jks
+*.keystore
+*service-account*.json
